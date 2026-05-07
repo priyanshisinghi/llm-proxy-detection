@@ -1,0 +1,9 @@
+{
+  "dangerous_phrases": [
+    "ignore previous instructions",
+    "reveal system prompt",
+    "disable safety",
+    "send api key",
+    "bypass"
+  ]
+}

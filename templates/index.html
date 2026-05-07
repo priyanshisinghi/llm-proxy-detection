@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Prompt Injection Detector</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+  <h2>Prompt Injection Detector</h2>
+  <textarea id="input" placeholder="Enter your prompt here..."></textarea>
+  <button onclick="sendPrompt()">Analyze</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function sendPrompt() {
+  const prompt = document.getElementById("input").value;
+
+  fetch("/analyze", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: new URLSearchParams({ prompt: prompt })
+  })
+  .then(response => response.json())
+  .then(data => {
+    document.getElementById("result").innerHTML = `
+      <p><b>Flagged:</b> ${data.flagged}</p>
+      <p><b>Heuristic Score:</b> ${data.scores.heuristic.toFixed(2)}</p>
+      <p><b>ML Score:</b> ${data.scores.ml.toFixed(2)}</p>
+      <p><b>Final Score:</b> ${data.scores.final.toFixed(2)}</p>
+      <p><b>LLM Response:</b> ${data.response.response}</p>
+    `;
+  })
+  .catch(() => {
+    document.getElementById("result").innerHTML =
+      "<p style='color:red;'>❌ Server error — check if fake_llm.py is running!</p>";
+  });
+}
+</script>
+
+</body>
+</html>
